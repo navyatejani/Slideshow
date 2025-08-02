@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple 3-Image Slideshow</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .slideshow-container {
+      width: 600px;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+    }
+
+    .slide img {
+      width: 100%;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .buttons {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .buttons button {
+      padding: 8px 16px;
+      font-size: 16px;
+      margin: 0 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="slideshow-container">
+    <div class="slide">
+      <img src="Anits_logo.jpg" alt="Slide 1">
+    </div>
+    <div class="slide">
+      <img src="campus.jpg" alt="Slide 2">
+    </div>
+    <div class="slide">
+      <img src="nature-wallpaper-preview.jpg" alt="Slide 3">
+    </div>
+
+    <div class="buttons">
+      <button onclick="changeSlide(-1)">❮ Prev</button>
+      <button onclick="changeSlide(1)">Next ❯</button>
+    </div>
+  </div>
+
+  <script>
+    let currentIndex = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    function showSlide(index) {
+      slides.forEach(slide => slide.style.display = "none");
+      slides[index].style.display = "block";
+    }
+
+    function changeSlide(direction) {
+      currentIndex = (currentIndex + direction + slides.length) % slides.length;
+      showSlide(currentIndex);
+    }
+
+    // Initialize
+    showSlide(currentIndex);
+  </script>
+
+</body>
+</html>
